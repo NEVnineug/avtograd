@@ -6,6 +6,7 @@
 All content below is taken from the current avtograd.lviv.ua site.
 """
 import json
+import os
 import re
 import shutil
 from pathlib import Path
@@ -132,7 +133,7 @@ PAGES = [
     ('index.html', 'index.html', ''),
     ('vibrati-instruktora-ta-avto.html', 'vibrati-instruktora-ta-avto/index.html', '../'),
     ('navchalna-baza.html', 'navchalna-baza/index.html', '../'),
-    ('404.html', '404.html', '/'),
+    ('404.html', '404.html', os.environ.get('BASE_PATH', '/')),
 ]
 
 
