@@ -1,0 +1,92 @@
+{% macro socials() %}
+<div class="socials">
+  <a href="{{ c.viber }}" aria-label="Viber"><svg><use href="#i-viber"/></svg></a>
+  <a href="{{ c.instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+  <a href="{{ c.facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+  <a href="{{ c.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
+</div>
+{% endmacro %}
+
+{% macro success() %}
+<div class="form-success" role="status" aria-live="polite">
+  <div class="form-success__icon"><svg><use href="#i-check"/></svg></div>
+  <h3>Дякуємо, заявку отримано!</h3>
+  <p class="muted">Менеджер зв’яжеться з вами найближчим часом. Щоб почати навчання швидше, підготуйте документи:</p>
+  <ul>
+    <li>Паспорт та ідентифікаційний код</li>
+    <li>2 фотографії 3,5 × 4,5 см</li>
+    <li>Медична довідка (форма Ф-083)</li>
+    <li>Перший внесок — 2 000 грн</li>
+  </ul>
+  <div class="flex-gap" style="margin-top:1.25rem">
+    <a class="btn btn--viber btn--sm" href="{{ c.viber }}"><svg><use href="#i-viber"/></svg> Надіслати фото у Viber</a>
+    <button class="btn btn--outline btn--sm" type="button" data-form-reset>Нова заявка</button>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro lead_form(id, source, button='Записатися на курси') %}
+<form class="form" data-lead data-form="{{ source }}">
+  <div class="field">
+    <span class="field__label" id="{{ id }}-course-l">Категорія</span>
+    <div class="chips" role="radiogroup" aria-labelledby="{{ id }}-course-l">
+      <label class="chip-radio"><input type="radio" name="course" value="Категорія B" checked><span><b>B</b> Авто</span></label>
+      <label class="chip-radio"><input type="radio" name="course" value="Категорія A"><span><b>A</b> Мото</span></label>
+      <label class="chip-radio"><input type="radio" name="course" value="Категорія C"><span><b>C</b> Вантажні</span></label>
+      <label class="chip-radio"><input type="radio" name="course" value="Відновлення навичок водіння"><span>Відновлення навичок</span></label>
+    </div>
+  </div>
+  <div class="field">
+    <label for="{{ id }}-name">Ваше ім’я</label>
+    <input class="input" id="{{ id }}-name" name="name" type="text" autocomplete="name" placeholder="Наприклад: Олена" required>
+  </div>
+  <div class="field">
+    <label for="{{ id }}-phone">Телефон</label>
+    <input class="input" id="{{ id }}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (__) ___-__-__" required>
+  </div>
+  <input type="hidden" name="instructor" value="">
+  <div class="form__error" role="alert"></div>
+  <button class="btn btn--primary btn--lg btn--block" type="submit">{{ button }} <svg class="arrow"><use href="#i-arrow"/></svg></button>
+  <p class="form__note">Передзвонимо, відповімо на питання та підберемо зручну групу. Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.</p>
+</form>
+{% endmacro %}
+
+{% macro img(name, widths, sizes, alt, cls='', eager=False, w=None, h=None) %}
+<img class="{{ cls }}" src="{{ root }}assets/img/{{ name }}-{{ widths[0] }}.webp" srcset="{% for x in widths %}{{ root }}assets/img/{{ name }}-{{ x }}.webp {{ x }}w{% if not loop.last %}, {% endif %}{% endfor %}" sizes="{{ sizes }}" alt="{{ alt }}"{% if w %} width="{{ w }}" height="{{ h }}"{% endif %} {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+{% endmacro %}
+
+{% macro icard(i, eager=False) %}
+<article class="icard" data-view="portrait" data-tags="{{ i.tags }}" data-search="{{ i.search }}">
+  <div class="icard__media">
+    <div class="icard__tags">
+      {% if 'auto' in i.gear %}<span class="tag tag--auto">АКПП</span>{% endif %}
+      {% if 'manual' in i.gear %}<span class="tag">МКПП</span>{% endif %}
+      {% if i.ev %}<span class="tag tag--ev">Електромобіль</span>{% endif %}
+      {% if 'moto' in i.gear %}<span class="tag tag--red">Мото · кат. A</span>{% endif %}
+      {% if i.weekend %}<span class="tag">Вихідні</span>{% endif %}
+    </div>
+    <img class="icard__portrait" src="{{ root }}assets/img/instr-{{ i.slug }}-360.webp" srcset="{{ root }}assets/img/instr-{{ i.slug }}-360.webp 360w, {{ root }}assets/img/instr-{{ i.slug }}-640.webp 640w" sizes="(min-width:1024px) 300px, (min-width:640px) 40vw, 80vw" alt="{% if i.illustration %}Ілюстрація: інструктор {{ i.name }}{% else %}Інструктор {{ i.name }}{% endif %}" width="360" height="540" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+    <img class="icard__car" data-i="1" src="{{ root }}assets/img/car-{{ i.slug }}-480.webp" srcset="{{ root }}assets/img/car-{{ i.slug }}-480.webp 480w, {{ root }}assets/img/car-{{ i.slug }}-960.webp 960w" sizes="(min-width:1024px) 300px, (min-width:640px) 40vw, 80vw" alt="Навчальне авто: {{ i.car }}" width="480" height="320" loading="lazy" decoding="async">
+    {% if i.cars > 1 %}<img class="icard__car" data-i="2" src="{{ root }}assets/img/car-{{ i.slug }}-2-480.webp" srcset="{{ root }}assets/img/car-{{ i.slug }}-2-480.webp 480w, {{ root }}assets/img/car-{{ i.slug }}-2-960.webp 960w" sizes="(min-width:1024px) 300px, (min-width:640px) 40vw, 80vw" alt="Навчальний транспорт інструктора {{ i.name }}" width="480" height="320" loading="lazy" decoding="async">{% endif %}
+    <div class="icard__switch" role="group" aria-label="Фото">
+      <button type="button" data-view="portrait" aria-pressed="true">Інструктор</button>
+      <button type="button" data-view="car" aria-pressed="false">{{ i.car_label or 'Авто' }}</button>
+      {% if i.cars > 1 %}<button type="button" data-view="car2" aria-pressed="false">{{ i.car2_label }}</button>{% endif %}
+    </div>
+  </div>
+  <div class="icard__body">
+    <h3 class="icard__name">{{ i.name }}</h3>
+    <p class="icard__car-name"><svg aria-hidden="true"><use href="#{% if 'moto' in i.gear %}i-moto{% else %}i-car{% endif %}"/></svg>{{ i.car }}</p>
+    <div class="icard__exp">
+      <div><b>{{ i.drive }}</b><span>водійський стаж</span></div>
+      <div><b>{{ i.teach }}</b><span>інструктором{% if i.teach_note %} ({{ i.teach_note }}){% endif %}</span></div>
+    </div>
+    <p class="icard__area"><svg aria-hidden="true"><use href="#i-pin"/></svg>{{ i.area }}</p>
+    <div class="icard__foot">
+      <button class="btn btn--dark btn--sm btn--block" type="button" data-open-form data-instructor="{{ i.name }}" data-course="Категорія B" data-source="instructor-card">Записатися до інструктора</button>
+    </div>
+  </div>
+</article>
+{% endmacro %}
+
+{% macro kicker(text) %}<span class="kicker kicker--sign">{{ text }}</span>{% endmacro %}

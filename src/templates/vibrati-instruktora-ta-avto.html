@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% set page = 'instructors' %}
+{% block title %}Інструктори з водіння у Львові — оберіть інструктора та авто | Автоград{% endblock %}
+{% block description %}{{ n_instructors }} автоінструкторів автошколи «Автоград» у Львові: механіка й автомат (МКПП і АКПП), електромобілі, мотоцикл, інструктори-жінки, заняття у вихідні. Оберіть свого інструктора та запишіться онлайн.{% endblock %}
+{% block path %}vibrati-instruktora-ta-avto/{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{{ json.dumps({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Головна", "item": site + "/"},
+    {"@type": "ListItem", "position": 2, "name": "Інструктори та авто", "item": site + "/vibrati-instruktora-ta-avto/"}
+  ]
+}, ensure_ascii=False) | safe }}
+</script>
+{% endblock %}
+
+{% block main %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Хлібні крихти"><ol class="crumbs"><li><a href="../">Головна</a></li><li aria-current="page">Інструктори та авто</li></ol></nav>
+    <div class="page-hero__grid">
+      <div>
+        {{ m.kicker('Вільний вибір') }}
+        <h1 class="h1" id="page-title" style="margin-top:1rem">Оберіть інструктора <span class="accent">та авто</span></h1>
+      </div>
+      <div>
+        <p class="lead">Навчайтеся з тим, з ким комфортно. Подивіться авто, стаж і район роботи кожного інструктора — і запишіться одним кліком.</p>
+        <div class="facts">
+          <span class="fact"><svg><use href="#i-users"/></svg>{{ n_instructors }} інструкторів</span>
+          <span class="fact"><svg><use href="#i-gear"/></svg>МКПП і АКПП</span>
+          <span class="fact"><svg><use href="#i-flash"/></svg>Електромобілі</span>
+          <span class="fact"><svg><use href="#i-user"/></svg>Є інструктори-жінки</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="filters">
+  <div class="container filters__row">
+    <div class="filters__chips" role="group" aria-label="Фільтр інструкторів">
+      {% for key, label, count in filters %}
+      <button class="fchip" type="button" data-filter="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }} <span class="count">{{ count }}</span></button>
+      {% endfor %}
+    </div>
+    <label class="search">
+      <span class="sr-only">Пошук за іменем, авто або районом</span>
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="input" id="isearch" type="search" placeholder="Авто або район: Skoda, Аквапарк…" autocomplete="off">
+    </label>
+  </div>
+</div>
+
+<section class="section--tight" style="padding-top:0;padding-bottom:var(--section)" aria-label="Список інструкторів">
+  <div class="container">
+    <h2 class="sr-only">Список інструкторів</h2>
+    <p class="results-meta" id="imeta" aria-live="polite">Показано {{ n_instructors }} інструкторів</p>
+    <div class="igrid" id="igrid">
+      {% for i in instructors %}{{ m.icard(i, eager=loop.index <= 2) }}{% endfor %}
+    </div>
+    <div class="empty" id="iempty">
+      <p class="h4" style="margin-bottom:.75rem">Нікого не знайдено</p>
+      <p>Спробуйте інший запит або <button class="link-arrow" type="button" id="ireset" style="background:none;border:0;padding:0">скиньте фільтри</button>.</p>
+    </div>
+
+    <div class="cta-band reveal" style="margin-top:clamp(3rem,2rem + 3vw,5rem)">
+      <div>
+        <h2>Не знаєте, кого обрати?</h2>
+        <p>Залиште заявку — менеджер допоможе підібрати інструктора й авто під ваш район і зручний графік.</p>
+      </div>
+      <div class="cta-band__actions">
+        <button class="btn btn--primary btn--lg" type="button" data-open-form data-source="instructors-cta">Допоможіть обрати <svg class="arrow"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn--ghost-light btn--lg" href="tel:{{ c.phone1_href }}"><svg><use href="#i-phone"/></svg> {{ c.phone1 }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

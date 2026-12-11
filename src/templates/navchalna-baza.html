@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% set page = 'base' %}
+{% block title %}Навчальна база автошколи «Автоград» у Львові — класи, автодром{% endblock %}
+{% block description %}Навчання на права в ліцензованій автошколі «Автоград»: класи ПДР і будови автомобіля, власний комп’ютерний клас, автодром. Програма теоретичної підготовки та практичне водіння у Львові.{% endblock %}
+{% block path %}navchalna-baza/{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{{ json.dumps({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Головна", "item": site + "/"},
+    {"@type": "ListItem", "position": 2, "name": "Навчальна база", "item": site + "/navchalna-baza/"}
+  ]
+}, ensure_ascii=False) | safe }}
+</script>
+{% endblock %}
+
+
+
+{% block main %}
+{% set features = [
+  ('class-pdr', 'Навчальні класи ПДР і будови автомобіля', 'Теоретичні заняття проводяться у навчальних класах з вивчення Правил дорожнього руху та будови автомобіля.', [640, 1280]),
+  ('class-pdr-2', 'Ліцензовані класи зі стендами', 'Класи ліцензовані Національною поліцією та обладнані необхідними навчальними стендами.', [640, 1280]),
+  ('class-computer', 'Власний комп’ютерний клас', 'Для підготовки до іспитів з ПДР «Автоград» має власний комп’ютерний клас з ліцензованою програмою. Це допоможе підготуватися до теоретичного іспиту й успішно скласти його в сервісному центрі.', [640, 1280, 1800]),
+  ('class-auto', 'Клас будови автомобіля', 'Кільканадцять стендів з головними вузлами автомобіля в розрізі допоможуть зрозуміти, як взаємодіють агрегати авто.', [640, 1280, 1800]),
+  ('fleet', 'Автодром — перші години за кермом', 'Навчальне водіння починається на навчальному майданчику (автодромі): інструктор перевіряє навички й вирішує, коли продовжувати навчання на вулицях міста з різною інтенсивністю руху. Заняття — за індивідуальним графіком, який ви складаєте разом з інструктором.', [800, 1200]),
+  ('autodrome', 'Ваші маршрути та складні ситуації', 'За погодженням з інструктором відпрацьовуються ваші маршрути — наприклад, «дім — робота», а також маневрування у вузьких проїздах, на складних перехрестях та в інтенсивному потоці. Майбутні мотоциклісти можуть почати з вправ на мопеді — це дає загальні навички керування двоколісним транспортом.', [800, 1280]),
+] %}
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav aria-label="Хлібні крихти"><ol class="crumbs"><li><a href="../">Головна</a></li><li aria-current="page">Навчальна база</li></ol></nav>
+    <div class="page-hero__grid">
+      <div>
+        {{ m.kicker('Навчальна база') }}
+        <h1 class="h1" id="page-title" style="margin-top:1rem">Де вчать <span class="accent">водити</span> впевнено</h1>
+      </div>
+      <div>
+        <p class="lead">Ліцензовані класи, власний комп’ютерний клас для підготовки до іспиту з ПДР та автодром — усе для того, щоб ви сіли за кермо підготовленими.</p>
+        <div class="hero__ctas" style="margin-top:1.5rem">
+          <button class="btn btn--primary btn--lg" type="button" data-open-form data-source="base-hero">Записатися на курси <svg class="arrow"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <button class="cover" type="button" data-full="../assets/img/team-1200.webp" data-group="base" data-caption="Фаховий колектив «Автограду» завжди до ваших послуг!" style="display:block;width:100%;padding:0;border:0;cursor:zoom-in">
+    {{ m.img('team', [800, 1200], '(min-width:1280px) 1240px, 100vw', 'Фаховий колектив автошколи «Автоград» на автодромі', eager=True, w=1200, h=800) }}
+  </button>
+  <p class="muted center" style="margin-top:1rem;font-size:var(--fs-sm)">Фаховий колектив «Автограду» завжди до ваших послуг!</p>
+</div>
+
+<section class="section" aria-labelledby="program-title">
+  <div class="container">
+    <div class="section-head reveal">
+      {{ m.kicker('Теорія') }}
+      <h2 class="h2" id="program-title">Програма теоретичної підготовки</h2>
+      <p class="lead">Курс триває близько 1,5 місяця. Вчитися можна офлайн у класі або онлайн через відеоуроки.</p>
+    </div>
+    <ol class="program reveal-stagger">
+      <li>Правила дорожнього руху</li>
+      <li>Будова автомобіля та основи технічного обслуговування легкового автомобіля</li>
+      <li>Основи безпеки керування автомобілем</li>
+      <li>Основи автотранспортного права</li>
+      <li>Медичне забезпечення безпеки дорожнього руху</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="facilities-title">
+  <div class="container">
+    <div class="section-head reveal">
+      {{ m.kicker('Класи і практика') }}
+      <h2 class="h2" id="facilities-title">Від класу до автодрому</h2>
+    </div>
+    <div>
+      {% for name, title, text, widths in features %}
+      <div class="feature reveal">
+        <button class="feature__media" type="button" data-full="../assets/img/{{ name }}-{{ widths[-1] }}.webp" data-group="base" data-caption="{{ title }}" aria-label="Збільшити фото: {{ title }}">
+          {{ m.img(name, widths, '(min-width:900px) 600px, 100vw', title) }}
+          <span class="zoom" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
+        </button>
+        <div>
+          <p class="feature__n">0{{ loop.index }}</p>
+          <h3>{{ title }}</h3>
+          <p>{{ text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="refresh-title">
+  <div class="container split">
+    <figure class="cover reveal" style="aspect-ratio:3/2;margin:0">
+      {{ m.img('class-hall', [640, 1280, 1800], '(min-width:1024px) 600px, 100vw', 'Навчальний клас автошколи «Автоград»') }}
+    </figure>
+    <div class="reveal">
+      {{ m.kicker('Для водіїв з посвідченням') }}
+      <h2 class="h2" id="refresh-title" style="margin-top:1rem">Відновлення навичок водіння</h2>
+      <p class="lead" style="margin-top:1rem">Отримали посвідчення водія, але за кермо так і не сіли? Або хочете підвищити водійську майстерність? Скористайтеся послугою «Відновлення навичок водіння».</p>
+      <div class="refresh-prices" style="margin:1.75rem 0">
+        <div style="background:var(--white)"><span class="cat">Категорія B</span><span class="num">950 грн</span><small>за годину</small></div>
+        <div style="background:var(--white)"><span class="cat">Категорія A</span><span class="num">750 грн</span><small>за годину</small></div>
+        <div style="background:var(--white)"><span class="cat">Категорія C</span><span class="num">1 200 грн</span><small>за годину</small></div>
+      </div>
+      <button class="btn btn--primary btn--lg" type="button" data-open-form data-course="Відновлення навичок водіння" data-source="base-refresh">Записатися на практику <svg class="arrow"><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="section--tight section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Готові почати?</h2>
+        <p>Навчання стартує одразу після першого внеску. Залиште заявку — підберемо зручну групу та інструктора.</p>
+      </div>
+      <div class="cta-band__actions">
+        <button class="btn btn--primary btn--lg" type="button" data-open-form data-source="base-cta">Записатися на курси <svg class="arrow"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn--ghost-light btn--lg" href="../#prices">Ціни і терміни</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

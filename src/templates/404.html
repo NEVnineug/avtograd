@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% import '_macros.html' as m with context %}
+{% set page = '404' %}
+{% block title %}Сторінку не знайдено — автошкола «Автоград»{% endblock %}
+{% block description %}Сторінку не знайдено. Перейдіть на головну автошколи «Автоград» у Львові.{% endblock %}
+{% block path %}404{% endblock %}
+{% block main %}
+<section class="notfound">
+  <div class="container">
+    <svg class="sign" viewBox="0 0 26 23" aria-hidden="true"><use href="#i-sign"/></svg>
+    <p class="kicker" style="justify-content:center">Помилка 404</p>
+    <h1 class="h2" style="margin:1rem auto;max-width:18ch">Схоже, ви звернули не туди</h1>
+    <p class="lead" style="max-width:46ch;margin:0 auto 2rem">Такої сторінки немає. Поверніться на головну або одразу запишіться на курси водіння.</p>
+    <div class="flex-gap" style="justify-content:center">
+      <a class="btn btn--dark btn--lg" href="/">На головну</a>
+      <button class="btn btn--primary btn--lg" type="button" data-open-form data-source="404">Записатися на курси</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

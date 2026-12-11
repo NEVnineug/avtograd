@@ -1,0 +1,196 @@
+{% import '_macros.html' as m with context %}
+<!DOCTYPE html>
+<html lang="uk" class="no-js" data-endpoint="{{ root }}send_feedback.php">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% endblock %}">
+  <link rel="canonical" href="{{ site }}/{% block path %}{% endblock %}">
+  <meta name="theme-color" content="#F7F4EF">
+  <meta name="google-site-verification" content="LHNnrUDi6afFaoN2KuCf8A987Yu3LlAp6-heOpQwUNc">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="Автошкола «Автоград»">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:url" content="{{ site }}/{{ self.path() }}">
+  <meta property="og:image" content="{{ site }}/assets/img/team-1200.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ root }}assets/img/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="{{ root }}assets/img/favicon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{{ root }}assets/img/favicon-180.png">
+  <link rel="preload" href="{{ root }}assets/fonts/unbounded-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ root }}assets/fonts/onest-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  {% block preload %}{% endblock %}
+  <link rel="stylesheet" href="{{ root }}assets/css/main.css">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5L9NZFZS');</script>
+  {% block schema %}{% endblock %}
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5L9NZFZS" height="0" width="0" style="display:none;visibility:hidden" title="GTM"></iframe></noscript>
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  {% include '_sprite.html' %}
+
+  <aside class="topbar" aria-label="Контактна інформація">
+    <div class="container">
+      <div class="topbar__group">
+        <a href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a>
+        <a href="tel:{{ c.phone2_href }}">{{ c.phone2 }}</a>
+        <span class="topbar__hours">Офіс: {{ c.hours }}</span>
+      </div>
+      <div class="topbar__group">
+        <a href="mailto:{{ c.email }}">{{ c.email }}</a>
+        {{ m.socials() }}
+      </div>
+    </div>
+  </aside>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="{{ root or './' }}" aria-label="Автошкола «Автоград» — на головну">
+        <picture>
+          <source srcset="{{ root }}assets/img/logo-200.webp 1x, {{ root }}assets/img/logo-400.webp 2x" type="image/webp">
+          <img src="{{ root }}assets/img/logo-200.png" alt="Автошкола «Автоград»" width="200" height="141">
+        </picture>
+      </a>
+      <nav class="nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          {% set home = root if root else '' %}
+          <li><a class="nav__link" href="{{ home }}#prices" {% if page == 'home' %}data-spy="prices"{% endif %}>Ціни і терміни</a></li>
+          <li><a class="nav__link" href="{{ root }}vibrati-instruktora-ta-avto/" {% if page == 'instructors' %}aria-current="page"{% endif %}>Інструктори та авто</a></li>
+          <li><a class="nav__link" href="{{ root }}navchalna-baza/" {% if page == 'base' %}aria-current="page"{% endif %}>Навчальна база</a></li>
+          <li><a class="nav__link" href="{{ home }}#promotions" {% if page == 'home' %}data-spy="promotions"{% endif %}>Акції</a></li>
+          <li><a class="nav__link" href="{{ home }}#locations" {% if page == 'home' %}data-spy="locations"{% endif %}>Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a class="header__phone" href="tel:{{ c.phone1_href }}">{{ c.phone1 }}<small>{{ c.hours }}</small></a>
+        <button class="btn btn--primary header__cta" type="button" data-open-form data-source="header">Записатися</button>
+        <a class="header__call" href="tel:{{ c.phone1_href }}" aria-label="Зателефонувати {{ c.phone1 }}"><svg><use href="#i-phone"/></svg></a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Відкрити меню"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer">
+    <ul class="drawer__nav">
+      <li><a href="{{ root or './' }}">Головна <svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{ home }}#prices">Ціни і терміни <svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{ root }}vibrati-instruktora-ta-avto/">Інструктори та авто <svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{ root }}navchalna-baza/">Навчальна база <svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{ home }}#promotions">Акції <svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{ home }}#locations">Локації та розклад <svg><use href="#i-arrow"/></svg></a></li>
+      <li><a href="{{ home }}#faq">Часті питання <svg><use href="#i-arrow"/></svg></a></li>
+    </ul>
+    <div class="drawer__contacts">
+      <a class="phone-big" href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a>
+      <a href="tel:{{ c.phone2_href }}">{{ c.phone2 }}</a>
+      <span class="muted">Офіс: {{ c.hours }}</span>
+    </div>
+    <div class="drawer__bottom">
+      <button class="btn btn--primary btn--lg btn--block" type="button" data-open-form data-source="drawer">Записатися на курси</button>
+      <a class="btn btn--viber btn--block" href="{{ c.viber }}"><svg><use href="#i-viber"/></svg> Написати у Viber</a>
+    </div>
+  </div>
+
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="footer__logo" href="{{ root or './' }}" aria-label="На головну"><img src="{{ root }}assets/img/logo-light-400.webp" alt="Автошкола «Автоград»" width="200" height="141" loading="lazy"></a>
+          <p class="footer__about">Автошкола у Львові з досвідом понад 25 років. Навчаємо водінню на категорії A, B і C та готуємо до іспитів.</p>
+          {{ m.socials() }}
+        </div>
+        <div>
+          <h2>Навігація</h2>
+          <ul>
+            <li><a href="{{ home }}#prices">Ціни і терміни</a></li>
+            <li><a href="{{ root }}vibrati-instruktora-ta-avto/">Інструктори та авто</a></li>
+            <li><a href="{{ root }}navchalna-baza/">Навчальна база</a></li>
+            <li><a href="{{ home }}#promotions">Акції</a></li>
+            <li><a href="{{ home }}#faq">Часті питання</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Адреси</h2>
+          <ul>
+            <li>вул. Пасічна, 49А<br><span class="muted">головний офіс</span></li>
+            <li>вул. Сахарова, 19</li>
+            <li><a href="{{ home }}#locations">Розклад груп →</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Контакти</h2>
+          <ul>
+            <li><a class="phone" href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a></li>
+            <li><a class="phone" href="tel:{{ c.phone2_href }}">{{ c.phone2 }}</a></li>
+            <li>{{ c.hours }}</li>
+            <li><a href="mailto:{{ c.email }}">{{ c.email }}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Автошкола «Автоград», Львів</span>
+        <span>ТОВ «Львівський дорожній навчально-курсовий комбінат» · ЄДРПОУ 34521682</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="actionbar" aria-label="Швидкі дії">
+    <a class="btn btn--outline actionbar__icon" href="tel:{{ c.phone1_href }}" aria-label="Зателефонувати"><svg><use href="#i-phone"/></svg></a>
+    <a class="btn btn--viber actionbar__icon" href="{{ c.viber }}" aria-label="Написати у Viber"><svg><use href="#i-viber"/></svg></a>
+    <button class="btn btn--primary" type="button" data-open-form data-source="actionbar">Записатися на курси</button>
+  </div>
+
+  <dialog class="modal" id="enrol-modal" aria-labelledby="enrol-title">
+    <div class="modal__box" data-form-wrap>
+      <button class="modal__close" type="button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button>
+      <h2 class="modal__title" id="enrol-title">Записатися на курси</h2>
+      <p class="modal__sub">Залиште контакти — менеджер швидко зв’яжеться з вами та підбере зручну групу.</p>
+      <div class="modal__context"><svg><use href="#i-user"/></svg><span></span></div>
+      <form class="form" data-lead data-form="modal">
+        <div class="field">
+          <label for="m-name">Ваше ім’я</label>
+          <input class="input" id="m-name" name="name" type="text" autocomplete="name" placeholder="Наприклад: Олена" required>
+        </div>
+        <div class="field">
+          <label for="m-phone">Телефон</label>
+          <input class="input" id="m-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 (__) ___-__-__" required>
+        </div>
+        <div class="field">
+          <label for="m-course">Що вас цікавить</label>
+          <select class="select" id="m-course" name="course">
+            <option value="Категорія B">Категорія B — авто</option>
+            <option value="Категорія A">Категорія A — мото</option>
+            <option value="Категорія C">Категорія C — вантажні</option>
+            <option value="Відновлення навичок водіння">Відновлення навичок водіння</option>
+            <option value="Ще не визначився(-лась)">Потрібна консультація</option>
+          </select>
+        </div>
+        <input type="hidden" name="instructor" value="">
+        <div class="form__error" role="alert"></div>
+        <button class="btn btn--primary btn--lg btn--block" type="submit">Надіслати заявку <svg class="arrow"><use href="#i-arrow"/></svg></button>
+        <p class="form__note">Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.</p>
+      </form>
+      {{ m.success() }}
+      <div class="modal__alt">Зручніше голосом? <a href="tel:{{ c.phone1_href }}">{{ c.phone1 }}</a> <a href="{{ c.viber }}">Viber</a></div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Перегляд зображення">
+    <span class="lightbox__count"></span>
+    <button class="lightbox__btn lightbox__close" type="button" data-close aria-label="Закрити"><svg><use href="#i-close"/></svg></button>
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Попереднє"><svg><use href="#i-arrow-left"/></svg></button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Наступне"><svg><use href="#i-arrow"/></svg></button>
+  </dialog>
+
+  <script src="{{ root }}assets/js/main.js" defer></script>
+</body>
+</html>
